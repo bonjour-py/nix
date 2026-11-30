@@ -4,10 +4,10 @@
     inherit name;
     src = appimageTools.extract rec {
       pname = name;
-      version = "0.9.3";
+      version = "0.9.5";
       src = fetchurl {
         url = "https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-linux-amd64.AppImage";
-        hash = "sha256-/l58I38FORC6bE8iwa8s6rlzbafivb3QfQ1BsrLIhOg=";
+        hash = "sha256-rqHEt2RrMUlRI2k0foCr0afwXhpzQNE3UKSYQSWnie8=";
       };
     };
     extraPkgs = pkgs: [ pkgs.libepoxy ];
