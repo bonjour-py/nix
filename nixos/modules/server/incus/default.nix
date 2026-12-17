@@ -16,25 +16,25 @@
       config = {
         "core.https_address" = "[::]:443";
         "user.ui.title" = "server.bonjour";
-        "user.ui.image_servers" = ''
-          [
-              {
-                  "name": "mirror-tsinghua",
-                  "url": "https://mirrors.tuna.tsinghua.edu.cn/lxc-images/",
-                  "protocol": "simplestreams"
-              },
-              {
-                  "name": "oci-github",
-                  "url": "https://ghcr.io",
-                  "protocol": "oci"
-              },
-              {
-                  "name": "oci-dockerhub",
-                  "url": "https://docker.io",
-                  "protocol": "oci"
-              }
-          ]
-        '';
+        # "user.ui.image_servers" = ''
+        #   [
+        #       {
+        #           "name": "mirror-tsinghua",
+        #           "url": "https://mirrors.tuna.tsinghua.edu.cn/lxc-images/",
+        #           "protocol": "simplestreams"
+        #       },
+        #       {
+        #           "name": "oci-github",
+        #           "url": "https://ghcr.io",
+        #           "protocol": "oci"
+        #       },
+        #       {
+        #           "name": "oci-dockerhub",
+        #           "url": "https://docker.io",
+        #           "protocol": "oci"
+        #       }
+        #   ]
+        # '';
         "core.https_trusted_proxy" = "192.168.59.255";
       };
       storage_pools = [
