@@ -34,7 +34,7 @@
                   "protocol": "oci"
               }
           ]
-        ''
+        '';
         "core.https_trusted_proxy" = "192.168.59.255";
       };
       storage_pools = [
