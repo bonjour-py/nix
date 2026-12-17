@@ -1,6 +1,6 @@
 {
   services.caddy.virtualHosts = {
-    "vault.bonjour.zone".extraConfig = "reverse_proxy http://vault.server.bonjour:8000";
+    "vault.bonjour.zone".extraConfig = "reverse_proxy http://vault.server.bonjour";
     "http://bonjour-vault.oss-cn-beijing-internal.aliyuncs.com".extraConfig = ''
       @local {
       	remote_ip 192.168.59.0/24
