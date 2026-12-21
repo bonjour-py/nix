@@ -2,13 +2,10 @@
   virtualisation.incus.preseed = {
     networks = [
       {
-        project = "default";
-        name = "incusmacv";
-        type = "macvlan";
+        project = "work";
+        name = "incusbr-work";
+        type = "bridge";
         description = "";
-        config = {
-          parent = "eno1";
-        };
       }
     ];
     projects = [
@@ -31,7 +28,7 @@
         description = "Default Incus profile for project work";
         devices = {
           eth0 = {
-            network = "incusmacv";
+            network = "incusbr-work";
             type = "nic";
           };
           root = {

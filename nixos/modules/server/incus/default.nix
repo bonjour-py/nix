@@ -48,6 +48,17 @@
           driver = "btrfs";
         }
       ];
+      networks = [
+        {
+          project = "default";
+          name = "incusmacv";
+          type = "macvlan";
+          description = "";
+          config = {
+            parent = "eno1";
+          };
+        }
+      ];
       profiles = [
         {
           config = { };
@@ -84,15 +95,6 @@
     };
   };
   security.apparmor.enable = true;
-  systemd.network.networks."10-incusbr-bonjour" = {
-    name = "incusbr-bonjour";
-    address = ["192.168.59.30/28"];
-    dns = ["192.168.59.30"];
-    domains = ["~server.bonjour"];
-  };
-  networking.firewall = {
-    allowedTCPPorts = [ 80 443 ];
-    trustedInterfaces = ["incusbr-bonjour"];
-  };
+  networking.firewall.allowedTCPPorts = [ 80 443 ];
   users.users.bonjour.extraGroups = ["incus-admin"];
 }

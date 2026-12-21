@@ -1,8 +1,15 @@
 {
+  systemd.network.networks."10-incusbr-bonjour" = {
+    name = "incusbr-bonjour";
+    address = ["192.168.59.30/28"];
+    dns = ["192.168.59.30"];
+    domains = ["~server.bonjour"];
+  };
+  networking.firewall.trustedInterfaces = ["incusbr-bonjour"];
   virtualisation.incus.preseed = {
     networks = [
       {
-        project = "default";
+        project = "bonjour";
         name = "incusbr-bonjour";
         type = "bridge";
         description = "";
