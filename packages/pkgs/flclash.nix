@@ -3,10 +3,10 @@
   src = appimageTools.wrapType2 (
     finalAttrs: {
       pname = name;
-      version = "0.9.6";
+      version = "0.9.7";
       src = fetchurl {
         url = "https://github.com/concord-net/FlClash/releases/download/v${finalAttrs.version}/FlClash-${finalAttrs.version}-linux-amd64.AppImage";
-        hash = "sha256-svTmGrYOeidCbeOgEOrZjl1bqy9hGV4dmhCD9P1lEME=";
+        hash = "sha256-0a67eK1QSEOc1qfbHL59s70cRy830ueSuNQ2ktslcRs=";
       };
       extraPkgs = pkgs: [ pkgs.libepoxy ];
       extraInstallCommands = ''substitute ${finalAttrs.contents}/FlClash.desktop $out/FlClash.desktop --replace-fail "Exec=LD_LIBRARY_PATH=usr/lib FlClash" "Exec=$out/bin/FlClash" --replace-fail "Icon=FlClash" "Icon=${finalAttrs.contents}/FlClash.png"'';
