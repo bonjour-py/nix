@@ -12,9 +12,7 @@
       {
         name = "bonjour";
         config = {
-          "features.images" = "true";
           "features.profiles" = "true";
-          "features.storage.buckets" = "true";
           "features.storage.volumes" = "true";
           restricted = "false";
         };
