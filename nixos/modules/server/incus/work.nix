@@ -5,25 +5,18 @@
         project = "work";
         name = "incusbr-work";
         type = "bridge";
-        description = "";
       }
     ];
     projects = [
       {
         name = "work";
-        description = "";
-        config = {
-          "features.profiles" = "true";
-          "features.storage.volumes" = "true";
-          restricted = "false";
-        };
+        config."features.images" = "false";
       }
     ];
     profiles = [
       {
         project = "work";
         name = "default";
-        description = "Default Incus profile for project work";
         devices = {
           eth0 = {
             network = "incusbr-work";

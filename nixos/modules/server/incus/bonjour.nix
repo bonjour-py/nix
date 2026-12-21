@@ -11,11 +11,7 @@
     projects = [
       {
         name = "bonjour";
-        config = {
-          "features.profiles" = "true";
-          "features.storage.volumes" = "true";
-          restricted = "false";
-        };
+        config."features.images" = "false";
       }
     ];
     networks = [
@@ -36,7 +32,6 @@
       {
         project = "bonjour";
         name = "default";
-        description = "Default Incus profile for project bonjour";
         devices = {
           eth0 = {
             network = "incusbr-bonjour";
