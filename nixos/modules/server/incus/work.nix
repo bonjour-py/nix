@@ -1,4 +1,5 @@
 {
+  networking.firewall.trustedInterfaces = ["incusbr-work"];
   virtualisation.incus.preseed = {
     networks = [
       {
