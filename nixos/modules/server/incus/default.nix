@@ -35,7 +35,6 @@
         #       }
         #   ]
         # '';
-        "core.https_trusted_proxy" = "192.168.59.255";
       };
       storage_pools = [
         {
@@ -55,15 +54,6 @@
           type = "macvlan";
           description = "";
           config.parent = "eno1";
-        }
-      ];
-      profiles = [
-        {
-          config = { };
-          description = "Default Incus profile";
-          devices = { };
-          name = "default";
-          project = "";
         }
       ];
       projects = [

@@ -7,13 +7,12 @@
   };
   networking.firewall.trustedInterfaces = ["incusbr-bonjour"];
   virtualisation.incus.preseed = {
+    config."core.https_trusted_proxy" = "192.168.59.255";
     projects = [
       {
         name = "bonjour";
         config = {
           "features.images" = "true";
-          "features.networks" = "true";
-          "features.networks.zones" = "true";
           "features.profiles" = "true";
           "features.storage.buckets" = "true";
           "features.storage.volumes" = "true";
