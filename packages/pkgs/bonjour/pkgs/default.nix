@@ -1,7 +1,7 @@
 { 
   buildEnv,
   system, work,
-  remmina, firefox, bitwarden-desktop, vscode, flclash, owncloud, qq, wechat
+  remmina, firefox, bitwarden-desktop, vscode, flclash, qq, wechat
 }: 
 buildEnv {
   name = "bonjour-default";
@@ -12,7 +12,6 @@ buildEnv {
     bitwarden-desktop
     vscode
     flclash
-    owncloud
     qq
     wechat
     work
