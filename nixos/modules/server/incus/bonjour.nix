@@ -7,31 +7,31 @@
   };
   networking.firewall.trustedInterfaces = ["incusbr-bonjour"];
   virtualisation.incus.preseed = {
+    projects = [
+      {
+        name = "bonjour";
+        config = {
+          "features.images" = "true";
+          "features.networks" = "true";
+          "features.networks.zones" = "true";
+          "features.profiles" = "true";
+          "features.storage.buckets" = "true";
+          "features.storage.volumes" = "true";
+          restricted = "false";
+        };
+      }
+    ];
     networks = [
       {
         project = "bonjour";
         name = "incusbr-bonjour";
         type = "bridge";
-        description = "";
         config = {
           "dns.domain" = "server.bonjour";
           "dns.search" = "server.bonjour";
           "ipv4.address" = "192.168.59.30/28";
           "ipv4.nat" = "true";
           "ipv6.address" = "none";
-        };
-      }
-    ];
-    projects = [
-      {
-        name = "bonjour";
-        description = "";
-        config = {
-          "features.images" = "true";
-          "features.profiles" = "true";
-          "features.storage.buckets" = "true";
-          "features.storage.volumes" = "true";
-          restricted = "false";
         };
       }
     ];
@@ -51,21 +51,18 @@
             type = "disk";
           };
         };
-        config = {
-          "cloud-init.vendor-data" = ''
-            #cloud-config
-            locale: zh_CN
-            timezone: Asia/Shanghai
-            apk_repos:
-              alpine_repo:
-                base_url: http://mirrors.tuna.tsinghua.edu.cn/alpine
-                version: latest-stable
-                community_enabled: true
-            package_update: true
-            package_upgrade: true
-            package_reboot_if_required: true
-          '';
-        };
+        config."cloud-init.vendor-data" = ''
+          #cloud-config
+          locale: zh_CN
+          timezone: Asia/Shanghai
+          apk_repos:
+            alpine_repo:
+              base_url: http://mirrors.tuna.tsinghua.edu.cn/alpine
+              community_enabled: true
+          package_update: true
+          package_upgrade: true
+          package_reboot_if_required: true
+        '';
       }
     ];
   };

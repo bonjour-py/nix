@@ -54,9 +54,7 @@
           name = "incusmacv";
           type = "macvlan";
           description = "";
-          config = {
-            parent = "eno1";
-          };
+          config.parent = "eno1";
         }
       ];
       profiles = [
