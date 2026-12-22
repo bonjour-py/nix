@@ -1,4 +1,5 @@
 {
+  networking.useNetworkd = true;
   systemd.network = {
     enable = true;
     networks."10-eno1" = {
