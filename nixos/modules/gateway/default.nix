@@ -8,6 +8,7 @@
     ../default/ssh.nix
     ./hardware.nix
     ./hostname.nix
+    ./network.nix
     ./wireguard
     ../default/wireguard.nix
     ./caddy
