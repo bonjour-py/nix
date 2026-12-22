@@ -1,4 +1,5 @@
 {
+  systemd.network.networks."10-eno1".address = ["192.168.110.90/24"];
   networking.firewall.trustedInterfaces = ["incusbr-work"];
   virtualisation.incus.preseed = {
     networks = [
