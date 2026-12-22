@@ -43,18 +43,6 @@
             type = "disk";
           };
         };
-        config."cloud-init.vendor-data" = ''
-          #cloud-config
-          locale: zh_CN
-          timezone: Asia/Shanghai
-          apk_repos:
-            alpine_repo:
-              base_url: http://mirrors.tuna.tsinghua.edu.cn/alpine
-              community_enabled: true
-          package_update: true
-          package_upgrade: true
-          package_reboot_if_required: true
-        '';
       }
     ];
   };

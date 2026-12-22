@@ -35,7 +35,6 @@
             type = "disk";
           };
         };
-        config."security.nesting" = "true";
       }
     ];
   };
