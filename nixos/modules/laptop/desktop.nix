@@ -1,5 +1,4 @@
 {pkgs, ...}:{
-  networking.nftables.enable = true;
   services = {
     displayManager.gdm.enable = true;
     desktopManager.gnome.enable = true;

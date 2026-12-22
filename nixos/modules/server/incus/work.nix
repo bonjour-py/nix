@@ -1,5 +1,22 @@
 {
-  systemd.network.networks."10-eno1".address = ["192.168.110.95/24"];
+  systemd.network = {
+    netdevs."20-macvlan" = {
+      netdevConfig = {
+        Name = "macvlan";
+        Kind = "macvlan";
+      };
+      macvlanConfig.Mode = "bridge";
+    };
+    networks = {
+      "20-macvlan" = {
+        name = "macvlan";
+        address = ["192.168.110.95/24"];
+        gateway = ["192.168.110.1"];
+        dns = ["114.114.114.114" "223.5.5.5"];
+      };
+      "10-eno1".macvlan = ["macvlan"];
+    };
+  }
   networking.firewall.trustedInterfaces = ["incusbr-work"];
   virtualisation.incus.preseed = {
     networks = [

@@ -1,6 +1,3 @@
 {
-  networking = {
-    useNetworkd = true;
-    nftables.enable = true;
-  };
+  networking.nftables.enable = true;
 }
