@@ -16,7 +16,7 @@
       };
       "10-eno1".macvlan = ["macvlan"];
     };
-  }
+  };
   networking.firewall.trustedInterfaces = ["incusbr-work"];
   virtualisation.incus.preseed = {
     networks = [
