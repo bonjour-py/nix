@@ -11,7 +11,11 @@
     projects = [
       {
         name = "bonjour";
-        config."features.images" = "false";
+        config = {
+          "features.images" = "false";
+          restricted = "true";
+          "restricted.networks.access" = "incusbr-bonjour";
+        };
       }
     ];
     networks = [

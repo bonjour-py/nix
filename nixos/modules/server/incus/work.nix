@@ -34,7 +34,12 @@
     projects = [
       {
         name = "work";
-        config."features.images" = "false";
+        config = {
+          "features.images" = "false";
+          restricted = "true";
+          "restricted.networks.access" = "incusbr-work";
+          "restricted.containers.nesting" = "allow";
+        };
       }
     ];
     profiles = [
