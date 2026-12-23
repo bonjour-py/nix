@@ -47,6 +47,15 @@
           driver = "btrfs";
         }
       ];
+      networks = [
+        {
+          project = "default";
+          name = "incusmacv";
+          type = "macvlan";
+          description = "";
+          config.parent = "eno1";
+        }
+      ];
       projects = [
         {
           config = {

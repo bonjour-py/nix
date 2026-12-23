@@ -1,5 +1,5 @@
 {
-  systemd.network.networks."10-incusbr-bonjour" = {
+  systemd.network.networks."20-incusbr-bonjour" = {
     name = "incusbr-bonjour";
     address = ["192.168.59.30/28"];
     dns = ["192.168.59.30"];
@@ -27,6 +27,7 @@
           "dns.domain" = "server.bonjour";
           "dns.search" = "server.bonjour";
           "ipv4.address" = "192.168.59.30/28";
+          "ipv4.dhcp" = "true";
           "ipv4.nat" = "true";
           "ipv6.address" = "none";
         };

@@ -1,20 +1,13 @@
 {
   systemd.network = {
-    netdevs."20-macvlan" = {
-      netdevConfig = {
-        Name = "macvlan";
-        Kind = "macvlan";
-      };
-      macvlanConfig.Mode = "bridge";
-    };
     networks = {
-      "20-macvlan" = {
-        name = "macvlan";
-        address = ["192.168.110.95/24"];
-        gateway = ["192.168.110.1"];
-        dns = ["114.114.114.114" "223.5.5.5"];
+      "10-eno1".address = ["192.168.110.95/24"];
+      "20-incusbr-work" = {
+        name = "incusbr-work";
+        address = ["192.168.59.46/28"];
+        dns = ["192.168.59.46"];
+        domains = ["~work.server.bonjour"];
       };
-      "10-eno1".macvlan = ["macvlan"];
     };
   };
   networking.firewall.trustedInterfaces = ["incusbr-work"];
@@ -25,9 +18,13 @@
         name = "incusbr-work";
         type = "bridge";
         config = {
+          "dns.domain" = "work.server.bonjour";
+          "dns.search" = "work.server.bonjour";
+          "ipv4.address" = "192.168.59.46/28";
           "ipv4.dhcp" = "true";
           "ipv4.nat" = "true";
           "ipv4.nat.address" = "192.168.110.95";
+          "ipv6.address" = "none";
         };
       }
     ];

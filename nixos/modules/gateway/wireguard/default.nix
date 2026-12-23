@@ -45,7 +45,7 @@
         }
         {
           PublicKey = "IMg+/XWKx2VVGzzoVN0Chtka5ZD6USwk6UnPL5I5SQM=";
-          PresharedKeyFile =config.age.secrets."wireguard/gateway-desktop.preshared".path;
+          PresharedKeyFile = config.age.secrets."wireguard/gateway-desktop.preshared".path;
           AllowedIPs = ["192.168.59.252/32"];
         }
       ];
