@@ -27,7 +27,6 @@
           "dns.domain" = "server.bonjour";
           "dns.search" = "server.bonjour";
           "ipv4.address" = "192.168.59.30/28";
-          "ipv4.dhcp" = "true";
           "ipv4.nat" = "true";
           "ipv6.address" = "none";
         };
