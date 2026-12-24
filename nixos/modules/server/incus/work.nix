@@ -1,5 +1,13 @@
 {
-  systemd.network.networks."10-eno1".address = ["192.168.110.95/24"];
+  systemd.network.networks = {
+    "10-eno1".address = ["192.168.110.95/24"];
+    "20-incusbr-work" = {
+      name = "incusbr-work";
+      address = ["192.168.59.46/28"];
+      dns = ["192.168.59.46"];
+      domains = ["~work.bonjour"];
+    };
+  };
   networking.firewall.trustedInterfaces = ["incusbr-work"];
   virtualisation.incus.preseed = {
     networks = [
@@ -8,6 +16,8 @@
         name = "incusbr-work";
         type = "bridge";
         config = {
+          "dns.domain" = "work.bonjour";
+          "dns.search" = "work.bonjour";
           "ipv4.address" = "192.168.59.46/28";
           "ipv4.dhcp" = "true";
           "ipv4.nat" = "true";
