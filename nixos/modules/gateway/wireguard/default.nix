@@ -55,6 +55,7 @@
       address = ["192.168.59.255/32"];
       dns = ["192.168.59.254"];
       domains = ["bonjour" "~server.bonjour"];
+      networkConfig.IPv4Forwarding = true;
     };
   };
   networking.firewall.allowedUDPPorts = [51820];
