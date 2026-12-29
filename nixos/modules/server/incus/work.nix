@@ -1,6 +1,10 @@
 {
   systemd.network.networks = {
-    "10-eno1".address = ["192.168.110.95/24"];
+    "10-eno1".address = [
+      "192.168.110.95/24"
+      "192.168.110.96/24"
+      "192.168.110.97/24"
+    ];
     "20-incusbr-work" = {
       name = "incusbr-work";
       address = ["192.168.59.46/28"];
